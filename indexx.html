@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>5Bs Enterprises — From Farm to Market</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --forest-green: #154734;
+      --brown: #6b3e2d;
+      --gold: #cfa33b;
+      --metallic: #9fa6a6;
+      --slate: #5e6a71;
+      --sky-blue: #6fb3d8;
+
+      --bg: #f8f6f1;
+      --card-bg: #ffffff;
+      --muted: #6b6b6b;
+
+      --radius: 12px;
+      --max-width: 1100px;
+      --gap: 1.25rem;
+
+      --nav-height: 68px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html,body { height:100%; margin:0; font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #1b1b1b; background: var(--bg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width:100%; display:block; }
+
+    /* Top Navigation */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(255,255,255,0.98);
+      border-bottom: 1px solid rgba(21,71,52,0.06);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index:1000;
+      backdrop-filter: blur(4px);
+    }
+    .wrap { max-width: var(--max-width); margin: 0 auto; padding: 1rem 2rem; display:flex; align-items:center; gap:1rem; }
+    main { padding-top: calc(var(--nav-height) + 12px); }
+
+    header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+      width:100%;
+      padding: 0.25rem 0;
+    }
+    .brand { display:flex; gap:0.75rem; align-items:center; }
+    .logo { width:52px; height:52px; border-radius:8px; background: linear-gradient(135deg,var(--forest-green), var(--metallic)); display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0; }
+    .logo img { width:100%; height:100%; object-fit:contain; }
+
+    .brand h1 { font-size:1rem; margin:0; color:var(--forest-green); letter-spacing:0.5px; }
+    .brand p { margin:0; font-size:0.8rem; color:var(--slate); }
+
+    nav { display:flex; gap:0.75rem; align-items:center; }
+    .nav-links { display:flex; gap:0.5rem; align-items:center; }
+    .nav-links a { padding:0.45rem 0.7rem; border-radius:8px; color:var(--forest-green); font-weight:700; }
+    .nav-links a.active { background: rgba(21,71,52,0.06); }
+
+    .btn { background:transparent; border:1px solid transparent; padding:0.5rem 0.75rem; border-radius:8px; cursor:pointer; font-weight:700; }
+    .btn--primary { background:var(--forest-green); color:#fff; border-color:rgba(0,0,0,0.06); box-shadow: 0 4px 14px rgba(21,71,52,0.12); }
+    .btn--outline { color:var(--forest-green); border:1px solid rgba(21,71,52,0.16); background: rgba(255,255,255,0.6); }
+
+    .nav-toggle { display:none; background:transparent; border:0; color:var(--forest-green); font-weight:800; font-size:1.05rem; }
+
+    /* Hero */
+    .hero { margin-top:1rem; background: linear-gradient(180deg, rgba(21,71,52,0.06), rgba(207,163,59,0.02)), linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.6)); border-radius: var(--radius); padding: 2rem; display:grid; grid-template-columns: 1fr 360px; gap:var(--gap); align-items:center; }
+    .hero-brand { display:flex; gap:1rem; align-items:center; margin-bottom:0.5rem; }
+    .hero-brand .big-logo { width:96px; height:96px; border-radius:12px; overflow:hidden; background:linear-gradient(135deg,var(--forest-green), var(--metallic)); display:flex; align-items:center; justify-content:center; }
+    .hero-brand .big-logo img { width:100%; height:100%; object-fit:contain; }
+    .hero-brand h1 { font-size:1.6rem; margin:0; color:var(--forest-green); letter-spacing:0.4px; }
+
+    .hero-left h2 { margin:0 0 0.5rem 0; font-size:1.6rem; color:var(--forest-green); line-height:1.05; }
+    .hero-left p { margin:0 0 1rem 0; color:var(--slate); font-size:1.05rem; }
+    .hero-ctas { display:flex; gap:0.75rem; flex-wrap:wrap; }
+
+    .hero-right { background: linear-gradient(180deg, rgba(111,179,216,0.06), rgba(159,166,166,0.03)); border-radius:10px; padding:1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+    .stats { display:flex; gap:0.75rem; justify-content:space-between; }
+    .stat { background:var(--card-bg); border-radius:8px; padding:0.75rem; text-align:center; flex:1; }
+    .stat h3 { margin:0; color:var(--forest-green); font-size:1.25rem; }
+    .stat p { margin:0.25rem 0 0 0; color:var(--muted); font-size:0.85rem; }
+
+    /* About */
+    .about { margin-top:1.5rem; display:flex; gap:var(--gap); align-items:center; }
+    .about .card { background:var(--card-bg); padding:1rem; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.03); flex:1; }
+    .about .card h3 { margin-top:0; color:var(--forest-green); }
+    .about .card p { color:var(--muted); line-height:1.6; }
+    .about-visual { width:320px; flex-shrink:0; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,0.06); background:linear-gradient(135deg, rgba(21,71,52,0.06), rgba(207,163,59,0.03)); padding:0.5rem; }
+    .about-visual img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .approach-wrap {
+  max-width: var(--max-width);
+  margin: 18px auto 0;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.approach-header .small {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--forest-green);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  margin-bottom: 6px;
+}
+.approach-header h2 {
+  margin: 4px 0 6px 0;
+  font-size: 1.28rem;
+  color: var(--forest-green);
+  line-height: 1.05;
+}
+.approach-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Decorative subtle background element container */
+.approach-bg {
+  position: relative;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(247,244,238,1), rgba(255,255,255,1));
+  box-sizing: border-box;
+}
+.approach-bg::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: -6px;
+  width: 220px;
+  height: 220px;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><g fill='%23efe7d6' opacity='0.5'><ellipse cx='40' cy='60' rx='28' ry='8'/><ellipse cx='80' cy='100' rx='30' ry='8'/><ellipse cx='140' cy='40' rx='24' ry='8'/></g></svg>") no-repeat center/contain;
+  pointer-events: none;
+  opacity: 0.20;
+}
+
+/* Full-width responsive card row (flex so cards share space equally) */
+.approach-cards {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+/* Card: equal width/height */
+.approach-card {
+  flex: 1 1 calc(33.333% - 10.6px); /* three columns */
+  min-width: 220px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+  border: 1px solid rgba(21,71,52,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 180px;
+  box-sizing: border-box;
+}
+
+/* Top row inside card: icon + heading */
+.approach-top { display: flex; gap: 12px; align-items: center; }
+.approach-bubble {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--forest-green), var(--gold));
+  color: #fff;
+  flex-shrink: 0;
+}
+.approach-bubble svg { width: 34px; height: 34px; display:block; }
+
+/* Number, heading and description */
+.approach-num { font-weight: 900; color: var(--gold); font-size: 0.98rem; }
+.approach-heading { margin: 0; font-weight: 900; color: var(--forest-green); font-size: 1.02rem; }
+.approach-desc { margin: 0; color: var(--muted); line-height: 1.45; font-size: 0.95rem; }
+
+/* Responsive breakpoints */
+@media (max-width: 960px) {
+  .approach-card { flex: 1 1 calc(50% - 8px); } /* two columns on tablet */
+  .approach-bg::before { right: 6px; width: 160px; height: 160px; opacity: 0.15; }
+}
+@media (max-width: 520px) {
+  .approach-card { flex: 1 1 100%; } /* stacked on mobile */
+  .approach-bg::before { display: none; } /* hide decorative svg on small screens */
+}
+/* === END: Our Approach styles === */
+
+    /* Products */
+    .products { margin-top:1.5rem; }
+    .products header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .category-tabs { display:flex; gap:0.5rem; margin-top:0.75rem; flex-wrap:wrap; }
+    .tab { padding:0.5rem 0.75rem; border-radius:999px; background:transparent; border:1px solid transparent; cursor:pointer; color:var(--forest-green); font-weight:700; }
+    .tab.active { background:var(--gold); color:var(--forest-green); box-shadow:0 4px 12px rgba(207,163,59,0.12); }
+
+    .cards { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; margin-top:1rem; }
+    .card-item { background:var(--card-bg); border-radius:10px; padding:1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.03); display:flex; gap:0.75rem; align-items:flex-start; }
+    .item-thumb { width:84px; height:84px; border-radius:8px; background:linear-gradient(135deg,var(--metallic),var(--sky-blue)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; flex-shrink:0; overflow:hidden; }
+    .item-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .item-info h4 { margin:0 0 0.25rem 0; color:var(--forest-green); font-size:1rem; }
+    .item-info p { margin:0; color:var(--muted); font-size:0.9rem; }
+
+    .item-meta { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:0.5rem; }
+    .price { font-weight:800; color:var(--brown); }
+    .small-btn { padding:0.35rem 0.5rem; border-radius:8px; border:1px solid rgba(21,71,52,0.08); background:transparent; cursor:pointer; font-size:0.85rem; color:var(--forest-green); }
+
+    /* Menu grid (already present) */
+    .menu { margin-top:1.5rem; }
+    .menu-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:1rem; }
+    .menu-category { background:var(--card-bg); border-radius:12px; padding:1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.03); }
+    .menu-category h4 { margin:0 0 0.5rem 0; color:var(--forest-green); }
+    .menu-items { display:flex; flex-direction:column; gap:0.75rem; }
+    .menu-item { display:flex; gap:0.75rem; align-items:center; padding:0.5rem; border-radius:8px; background:rgba(21,71,52,0.02); }
+    .menu-item img { width:72px; height:72px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+    .menu-item-info h5 { margin:0; color:var(--forest-green); font-size:0.95rem; }
+    .menu-item-info p { margin:0.25rem 0 0 0; color:var(--muted); font-size:0.85rem; }
+    .menu-item-meta { margin-left:auto; text-align:right; color:var(--brown); font-weight:800; }
+
+    /* New sections: gallery, testimonials, why, process, featured, CTA, contact */
+    .section { margin-top:1.75rem; }
+    .gallery-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:0.6rem; margin-top:0.8rem; }
+    .gallery-item { position:relative; overflow:hidden; border-radius:8px; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+    .gallery-item img { width:100%; height:160px; object-fit:cover; display:block; transition: transform .35s ease; }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .testimonials { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; margin-top:0.8rem; }
+    .testimonial { background:var(--card-bg); padding:1rem; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
+    .testimonial .avatar { width:48px; height:48px; border-radius:999px; background:linear-gradient(135deg,var(--metallic),var(--sky-blue)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; margin-right:0.75rem; }
+
+    .why-grid { display:grid; grid-template-columns: repeat(3,1fr); gap:1rem; margin-top:0.8rem; }
+    .feature-card { background:var(--card-bg); padding:1rem; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.03); display:flex; gap:0.75rem; align-items:flex-start; }
+    .feature-icon { width:52px; height:52px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--forest-green),var(--metallic)); color:#fff; font-weight:800; }
+
+    .process { margin-top:1rem; display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .step { flex:1 1 140px; background:var(--card-bg); border-radius:12px; padding:1rem; box-shadow:0 6px 18px rgba(0,0,0,0.03); text-align:center; }
+    .step .num { font-weight:800; color:var(--gold); font-size:1.15rem; }
+
+    .featured { margin-top:1.5rem; background:linear-gradient(90deg, rgba(21,71,52,0.03), rgba(207,163,59,0.02)); border-radius:12px; padding:1rem; display:flex; gap:1rem; align-items:center; }
+    .featured img { width:220px; height:140px; object-fit:cover; border-radius:10px; flex-shrink:0; }
+
+    /* Contact */
+    .contact-grid { display:grid; grid-template-columns: 1fr 420px; gap:1rem; margin-top:1rem; align-items:start; }
+    .contact-card { background:var(--card-bg); padding:1rem; border-radius:12px; box-shadow:0 6px 18px rgba(0,0,0,0.03); }
+    .contact-info p { margin:0.4rem 0; color:var(--muted); }
+    .contact-form input, .contact-form textarea, .contact-form select { width:100%; padding:0.6rem; border-radius:8px; border:1px solid rgba(21,71,52,0.08); margin-top:0.5rem; font-family:inherit; }
+    .contact-form label { font-weight:700; color:var(--forest-green); font-size:0.9rem; display:block; margin-top:0.6rem; }
+    .form-actions { margin-top:0.75rem; display:flex; gap:0.6rem; align-items:center; }
+
+    footer { margin-top:2rem; text-align:center; color:var(--muted); font-size:0.9rem; padding-bottom:2rem; }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero { grid-template-columns:1fr; }
+      .cards { grid-template-columns: repeat(2,1fr); }
+      .about { flex-direction:column; }
+      .about-visual { width:100%; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+      .wrap { padding: 0 1rem; }
+    }
+    @media (max-width:620px){
+      .wrap { padding:0 0.75rem; }
+      .brand h1 { font-size:0.95rem; }
+      .cards { grid-template-columns:1fr; }
+      .hero-left h2 { font-size:1.25rem; }
+      .nav-links { display:none; }
+      .nav-toggle { display:block; }
+      .menu-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .testimonials { grid-template-columns:1fr; }
+      .hero-brand .big-logo { width:72px; height:72px; }
+    }
+
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  </style>
+</head>
+<body>
+  <!-- Top nav -->
+  <div class="top-nav" role="navigation" aria-label="Top navigation">
+    <div class="wrap">
+      <header>
+        <div class="brand" aria-label="5Bs Enterprises branding">
+          
+          <div>
+            <h1>5Bs Enterprises</h1>
+            <p>Connecting farmers to market</p>
+          </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">☰</button>
+          <div class="nav-links" id="navLinks">
+            <a href="#home" data-target="home">Home</a>
+            <a href="#about" data-target="about">About</a>
+            <a href="#products" data-target="products">Products</a>
+            <a href="#menu" data-target="menu">Menu</a>
+            <a href="#gallery" data-target="gallery">Gallery</a>
+            <a href="#testimonials" data-target="testimonials">Partners</a>
+            <a href="#contact" data-target="contact">Contact</a>
+          </div>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main id="home">
+    <div class="wrap">
+      <!-- HERO -->
+      <section class="hero" role="region" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <div class="hero-brand" aria-hidden="false">
+            <div class="big-logo" aria-hidden="true">
+              <!-- large logo placeholder -->
+              <img src="images/logo.jpeg">
+            </div>
+            <div>
+              <h1 style="margin:0;color:var(--forest-green);">5Bs Enterprises</h1>
+              <div style="color:var(--slate);font-size:0.95rem;">Buy • Process • Deliver</div>
+            </div>
+          </div>
+
+          <h2 id="hero-title">Welcome to 5Bs — From Farm to Table</h2>
+          <p>We buy maize and sorghum from local farmers, process with care, and deliver quality produce to our customers. Grounded in community agriculture and driven by ag‑tech innovation.</p>
+          <div class="hero-ctas">
+            <a class="btn btn--primary" href="#products" id="cta-view-products">View Our Products</a>
+            <a class="btn btn--outline" href="#contact">Sell to Us</a>
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-label="Quick facts about 5Bs">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem;">
+            <div>
+              <strong style="color:var(--forest-green);font-size:0.95rem;">Trusted by Farmers</strong>
+              <div style="color:var(--muted);font-size:0.85rem;">Fair prices & timely payment</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:800;color:var(--gold);">Ag‑Tech Enabled</div>
+              <div style="color:var(--muted);font-size:0.85rem;">Quality control & traceability</div>
+            </div>
+          </div>
+          <div class="stats" role="list">
+            <div class="stat" role="listitem">
+              <h3>12k+</h3>
+              <p>Farmers supported</p>
+            </div>
+            <div class="stat" role="listitem">
+              <h3>28k t</h3>
+              <p>Processed annually</p>
+            </div>
+            <div class="stat" role="listitem">
+              <h3>4</h3>
+              <p>Product categories</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="wrap">
+      <section id="about" class="about" aria-labelledby="about-heading">
+        <div class="card">
+          <h3 id="about-heading">About 5Bs Enterprises</h3>
+          <p>Established in 2022 and based in Juba, South Sudan, 5Bs Enterprises is an agricultural sourcing, processing, and distribution company connecting smallholder farmers to reliable markets for maize and sorghum.
+
+We work directly with farmers by providing quality seed, supporting production, and arranging transportation of harvested produce to our facilities. We then purchase, process, and package the crops into products such as maize grain, maize flour, and animal feed, supplying retail shops, families, and other customers.
+
+Since our establishment, we have worked with over 50 farmers and built a growing agricultural value chain capable of handling approximately 12–15 tonnes of produce. Our approach is built on fair and timely payment, practical farmer support, quality processing, and dependable market access..</p>
+
+          <p style="margin-top:0.75rem;color:var(--muted);">Our Vision is
+to become a leading agricultural enterprise in South Sudan, transforming locally grown crops into quality products while creating sustainable opportunities for farmers and strengthening food security.
+
+Our mission is
+to connect smallholder farmers to reliable markets, improve the value of their produce through local processing, and deliver affordable, safe, and high-quality agricultural products to our customers.
+
+At 5Bs, we see agriculture not only as a source of food, but as an opportunity to build stronger farming communities, create local value, and contribute to a more sustainable food system in South Sudan.</p>
+        </div>
+      </section>
+    </div>
+
+       <!-- START: Our Approach (REPLACES OLD BULLET-LIST) -->
+<section class="approach-wrap" aria-labelledby="approach-heading">
+  <div class="approach-header" style="max-width:var(--max-width);margin:0 auto;">
+    <div class="small">HOW WE WORK</div>
+    <h2 id="approach-heading">Our Approach</h2>
+    <p>We focus on building practical relationships between farmers, agricultural production, processing, and the market.</p>
+  </div>
+
+  <div class="approach-bg" style="max-width:var(--max-width);margin:10px auto 0;">
+    <div class="approach-cards" role="list" aria-label="Our approach cards">
+      <!-- CARD 01 -->
+      <article class="approach-card" role="listitem" aria-labelledby="app1-title">
+        <div class="approach-top">
+          <div class="approach-bubble" aria-hidden="true">
+            <!-- farmer/plant icon (white) -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M12 2C9.8 2 8 3.8 8 6c0 1.2.5 2.3 1.3 3.1L12 14l2.7-4.9C15.5 8.3 16 7.2 16 6c0-2.2-1.8-4-4-4z" fill="#fff"/><path d="M3 20c0-3.3 2.7-6 6-6h6c3.3 0 6 2.7 6 6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="approach-num">01</div>
+            <h3 id="app1-title" class="approach-heading">Farmer Partnerships</h3>
+          </div>
+        </div>
+        <p class="approach-desc">We work directly with farmers and aim to build reliable, long-term agricultural relationships.</p>
+      </article>
+
+      <!-- CARD 02 -->
+      <article class="approach-card" role="listitem" aria-labelledby="app2-title">
+        <div class="approach-top">
+          <div class="approach-bubble" aria-hidden="true">
+            <!-- grain/processing icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M4 20c4-4 7-6 12-6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 14c3-2 6-3 10-3" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="approach-num">02</div>
+            <h3 id="app2-title" class="approach-heading">Quality &amp; Processing</h3>
+          </div>
+        </div>
+        <p class="approach-desc">We focus on appropriate handling, processing, and quality throughout the journey from harvested crops to finished products.</p>
+      </article>
+
+      <!-- CARD 03 -->
+      <article class="approach-card" role="listitem" aria-labelledby="app3-title">
+        <div class="approach-top">
+          <div class="approach-bubble" aria-hidden="true">
+            <!-- market/trade icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none"><path d="M3 7h18" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 7v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="approach-num">03</div>
+            <h3 id="app3-title" class="approach-heading">Market Connection</h3>
+          </div>
+        </div>
+        <p class="approach-desc">We connect agricultural production with customers and market opportunities.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- END: Our Approach -->
+      
+
+    <!-- PRODUCTS -->
+    <div class="wrap">
+      <section id="products" class="products" aria-labelledby="products-heading">
+        <header>
+          <div>
+            <h3 id="products-heading" style="margin:0;color:var(--forest-green);">Our Products</h3>
+            <p style="margin:0;color:var(--muted);">From quality seeds to carefully processed agricultural products, 5Bs Enterprise connects the farm with the customer.</p>
+          </div>
+
+          <div class="category-tabs" role="tablist" aria-label="Product categories">
+            <button class="tab active" data-cat="all" role="tab" aria-selected="true">All</button>
+            <button class="tab" data-cat="maize" role="tab">Maize</button>
+            <button class="tab" data-cat="sorghum" role="tab">Sorghum</button>
+            <button class="tab" data-cat="seeds" role="tab">Quality Seeds</button>
+          </div>
+        </header>
+
+        <div class="cards" id="product-list" aria-live="polite">
+          <!-- Example product cards (editable placeholders) -->
+          <div class="card-item" data-category="seeds">
+            <div class="item-thumb">
+              <img src="images/seeds.jpg">
+            </div>
+            <div class="item-info">
+              <h4>Quality Seeds</h4>
+              <p>We provide maize and sorghum seeds to participating farmers according to agreed farming plans. (Editable placeholder)</p>
+            </div>
+            <div class="item-meta">
+              <div class="price">—</div>
+              <button class="small-btn" aria-label="Enquire about seeds" onclick="scrollToContact()">Enquire</button>
+            </div>
+          </div>
+
+          <div class="card-item" data-category="maize">
+            <div class="item-thumb">
+              <img src="images/harvest.jpg">
+            </div>
+            <div class="item-info">
+              <h4>Harvested Maize</h4>
+              <p>Cleaned and graded harvested maize sourced directly from partner farmers. (Editable placeholder)</p>
+            </div>
+            <div class="item-meta">
+              <div class="price">—</div>
+              <button class="small-btn" aria-label="Contact about maize" onclick="scrollToContact()">Contact</button>
+            </div>
+          </div>
+
+          <div class="card-item" data-category="maize">
+            <div class="item-thumb">
+              <img src="images/mflour.jpg">
+            </div>
+            <div class="item-info">
+              <h4>Processed Maize Products</h4>
+              <p>Maize flour, bran and other processed goods ready for retail and industrial use. (Editable placeholder)</p>
+            </div>
+            <div class="item-meta">
+              <div class="price">—</div>
+              <button class="small-btn" aria-label="Learn more processed maize" onclick="scrollToContact()">Learn</button>
+            </div>
+          </div>
+
+          <div class="card-item" data-category="sorghum">
+            <div class="item-thumb">
+              <img src="images/harvestso.jpg">           
+             </div>
+            <div class="item-info">
+              <h4>Harvested Sorghum</h4>
+              <p>Quality sorghum harvested from partner farms and prepared for processing. (Editable placeholder)</p>
+            </div>
+            <div class="item-meta">
+              <div class="price">—</div>
+              <button class="small-btn" aria-label="Contact about sorghum" onclick="scrollToContact()">Contact</button>
+            </div>
+          </div>
+
+          <div class="card-item" data-category="sorghum">
+            <div class="item-thumb">
+              <img src="images/SOO.jpg">
+            </div>
+            <div class="item-info">
+              <h4>Processed Sorghum Products</h4>
+              <p>Flours and feed products derived from sorghum processing. (Editable placeholder)</p>
+            </div>
+            <div class="item-meta">
+              <div class="price">—</div>
+              <button class="small-btn" aria-label="Learn processed sorghum" onclick="scrollToContact()">Learn</button>
+            </div>
+          </div>
+
+          <!-- Keep original cassava items and other earlier cards intact (from previous version) -->
+          <div class="card-item" data-category="cassava">
+            <div class="item-thumb">
+              <img src="images/images.jpg">
+            </div>
+            <div class="item-info">
+              <h4>Fresh Cassava Tubers</h4>
+              <p>Locally sourced cassava for processing or sale.</p>
+            </div>
+            <div class="item-meta">
+              <div class="price">$120 / tonne</div>
+              <button class="small-btn" aria-label="Buy Fresh Cassava Tubers">Buy</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- MENU (keeps earlier menu) -->
+    <div class="wrap">
+      <section id="menu" class="menu" aria-labelledby="menu-heading">
+        <header style="display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <h3 id="menu-heading" style="margin:0;color:var(--forest-green);">Menu</h3>
+            <p style="margin:0;color:var(--muted);">Highlighted categories with sample items, descriptions, prices and images.</p>
+          </div>
+        </header>
+
+        <div class="menu-grid" role="list">
+          <!-- Seeds category (unchanged placeholders) -->
+          <div class="menu-category" role="listitem" aria-label="Seeds category">
+            <h4>Seeds</h4>
+            <div class="menu-items">
+              <div class="menu-item">
+                <img src="images/hybrid.jpg">
+                <div class="menu-item-info">
+                  <h5>Hybrid Maize Seed</h5>
+                  <p>High-yield, early-maturing variety ideal for smallholder farms.</p>
+                </div>
+                <div class="menu-item-meta">20,000 SSP / kg</div>
+              </div>
+
+              <div class="menu-item">
+                <img src="images/pollinated.jpg">
+                <div class="menu-item-info">
+                  <h5>Open‑Pollinated Maize</h5>
+                  <p>Locally adapted and maintainable seed stock for small plots.</p>
+                </div>
+                <div class="menu-item-meta">13,000 SSP / kg</div>
+              </div>
+
+              <div class="menu-item">
+                <img src="images/sorg.jpg">
+                <div class="menu-item-info">
+                  <h5>Sorghum Seed Mix</h5>
+                  <p>Drought-tolerant varieties selected for resilience.</p>
+                </div>
+                <div class="menu-item-meta">15,000 SSP / kg</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maize category -->
+          <div class="menu-category" role="listitem" aria-label="Maize category">
+            <h4>Maize</h4>
+            <div class="menu-items">
+              <div class="menu-item">
+                <img src="images/grain.png">
+                <div class="menu-item-info">
+                  <h5>Whole Maize Grain</h5>
+                  <p>Cleaned and graded maize for food & livestock feed.</p>
+                </div>
+                <div class="menu-item-meta">35,000 SSP / tonne</div>
+              </div>
+
+              <div class="menu-item">
+                <img src="images/flour.jpg">
+                <div class="menu-item-info">
+                  <h5>Maize Flour</h5>
+                  <p>Fine-milled flour for household and commercial use.</p>
+                </div>
+                <div class="menu-item-meta">7,000 SSP / kg</div>
+              </div>
+
+              <div class="menu-item">
+                <img src="images/brank.jpg">
+                <div class="menu-item-info">
+                  <h5>Maize Bran</h5>
+                  <p>Nutritious by-product used in animal feeds.</p>
+                </div>
+                <div class="menu-item-meta">20,000 SSP / tonne</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sorghum category -->
+          <div class="menu-category" role="listitem" aria-label="Sorghum category">
+            <h4>Sorghum</h4>
+            <div class="menu-items">
+              <div class="menu-item">
+                <img src="images/grain.png">
+                <div class="menu-item-info">
+                  <h5>Sorghum Grain</h5>
+                  <p>Excellent for brewing, porridge and industrial processing.</p>
+                </div>
+                <div class="menu-item-meta">45,000 SSP / tonne</div>
+              </div>
+
+              <div class="menu-item">
+                <img src="images/sorghum-flour-2.jpg">
+                <div class="menu-item-info">
+                  <h5>Sorghum Flour</h5>
+                  <p>Gluten-free flour ideal for traditional and modern recipes.</p>
+                </div>
+                <div class="menu-item-meta">13,000 SSP / kg</div>
+              </div>
+
+              <div class="menu-item">
+                <img src="images/mix.jpg">
+                <div class="menu-item-info">
+                  <h5>Animal Feed Mix</h5>
+                  <p>Balanced blend of sorghum and maize byproducts for livestock.</p>
+                </div>
+                <div class="menu-item-meta">35,000 SSP / tonne</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="wrap">
+      <section id="gallery" class="section" aria-labelledby="gallery-heading">
+        <h3 id="gallery-heading" style="margin:0;color:var(--forest-green);">Our Work in Action</h3>
+        <p style="margin:0;color:var(--muted);">A visual tour across farming, harvesting, and processing (placeholders).</p>
+
+        <div class="gallery-grid" style="margin-top:0.8rem;">
+          <!-- placeholders for gallery images -->
+          <div class="gallery-item"><img src="images/farm1.jpg" alt="Maize farms"></div>
+          <div class="gallery-item"><img src="images/farm2.jpg" alt="Sorghum farms"></div>
+          <div class="gallery-item"><img src="images/work.jpg" alt="Farmers working"></div>
+          <div class="gallery-item"><img src="images/harvesst.jpg" alt="Harvesting"></div>
+
+          <div class="gallery-item"><img src="images/machine.jpg" alt="Processing equipment"></div>
+          <div class="gallery-item"><img src="images/produce.jpg" alt="Packaging"></div>
+          <div class="gallery-item"><img src="images/package.jpg"></div>
+          <div class="gallery-item"><img src="images/deliver.jpg" alt="Delivery"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TESTIMONIALS -->
+    <div class="wrap">
+      <section id="testimonials" class="section" aria-labelledby="testimonials-heading">
+        <h3 id="testimonials-heading" style="margin:0;color:var(--forest-green);">What Our Partners Say</h3>
+        <p style="margin:0;color:var(--muted);">Placeholders for farmer and customer feedback (editable).</p>
+
+        <div class="testimonials" style="margin-top:0.8rem;">
+          <div class="testimonial">
+            <div style="display:flex;align-items:center;">
+              <div class="avatar">YB</div>
+              <div>
+                <strong>Yengi Ben</strong>
+                <div style="color:var(--muted);font-size:0.85rem;">Farmer</div>
+              </div>
+            </div>
+            <p style="margin-top:0.6rem;color:var(--muted);">"Working with 5Bs Enterprise has helped us access reliable markets and fair pricing." — Editable placeholder</p>
+            <div style="color:var(--gold)">★★★★★</div>
+          </div>
+
+          <div class="testimonial">
+            <div style="display:flex;align-items:center;">
+              <div class="avatar">LP</div>
+              <div>
+                <strong>Letaru Peace</strong>
+                <div style="color:var(--muted);font-size:0.85rem;">Customer</div>
+              </div>
+            </div>
+            <p style="margin-top:0.6rem;color:var(--muted);">"Quality products and prompt delivery — placeholder testimonial." — Editable placeholder</p>
+            <div style="color:var(--gold)">★★★★★</div>
+          </div>
+
+          <div class="testimonial">
+            <div style="display:flex;align-items:center;">
+              <div class="avatar">PL</div>
+              <div>
+                <strong>Peter Lugs</strong>
+                <div style="color:var(--muted);font-size:0.85rem;">Partner</div>
+              </div>
+            </div>
+            <p style="margin-top:0.6rem;color:var(--muted);">"Placeholder: efficient procurement and good communication." — Editable placeholder</p>
+            <div style="color:var(--gold)">★★★★☆</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- WHY WORK WITH 5Bs -->
+    <div class="wrap">
+      <section id="why" class="section" aria-labelledby="why-heading">
+        <h3 id="why-heading" style="margin:0;color:var(--forest-green);">Why Work With 5Bs?</h3>
+        <p style="margin:0;color:var(--muted);">Short, clear benefits for farmers and customers.</p>
+
+        <div class="why-grid" style="margin-top:0.8rem;">
+          <div class="feature-card">
+            <div class="feature-icon">QS</div>
+            <div>
+              <strong>Quality Seeds</strong>
+              <div style="color:var(--muted);font-size:0.9rem;">Access to maize & sorghum seeds for participating farmers.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">FP</div>
+            <div>
+              <strong>Farmer Partnerships</strong>
+              <div style="color:var(--muted);font-size:0.9rem;">Direct collaboration to build reliable, long-term relationships.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">MC</div>
+            <div>
+              <strong>Market Connection</strong>
+              <div style="color:var(--muted);font-size:0.9rem;">We link participating farmers to buyers and processors.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">PR</div>
+            <div>
+              <strong>Crop Processing</strong>
+              <div style="color:var(--muted);font-size:0.9rem;">Local processing to add value before product distribution.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">QF</div>
+            <div>
+              <strong>Quality Focus</strong>
+              <div style="color:var(--muted);font-size:0.9rem;">Consistent checks for safe, reliable products.</div>
+            </div>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">FM</div>
+            <div>
+              <strong>Farm-to-Market</strong>
+              <div style="color:var(--muted);font-size:0.9rem;">We connect seeds → farming → harvest → purchase → processing → customers.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PROCESS / HOW IT WORKS -->
+    <div class="wrap">
+      <section id="process" class="section" aria-labelledby="process-heading">
+        <h3 id="process-heading" style="margin:0;color:var(--forest-green);">From Seed to Customer</h3>
+        <p style="margin:0;color:var(--muted);">The 5Bs journey in simple steps.</p>
+
+        <div class="process" style="margin-top:0.8rem;">
+          <div class="step">
+            <div class="num">01 — Seeds</div>
+            <div style="color:var(--muted);margin-top:0.4rem;">We provide agreed maize and sorghum seeds to participating farmers.</div>
+          </div>
+          <div class="step">
+            <div class="num">02 — Farming</div>
+            <div style="color:var(--muted);margin-top:0.4rem;">Farmers cultivate and manage crops during the season.</div>
+          </div>
+          <div class="step">
+            <div class="num">03 — Harvest</div>
+            <div style="color:var(--muted);margin-top:0.4rem;">Crops are harvested according to timeline and quality requirements.</div>
+          </div>
+          <div class="step">
+            <div class="num">04 — Purchase</div>
+            <div style="color:var(--muted);margin-top:0.4rem;">5Bs purchases qualifying produce under agreed terms.</div>
+          </div>
+          <div class="step">
+            <div class="num">05 — Processing</div>
+            <div style="color:var(--muted);margin-top:0.4rem;">Produce is transported and processed to add value.</div>
+          </div>
+          <div class="step">
+            <div class="num">06 — Customers</div>
+            <div style="color:var(--muted);margin-top:0.4rem;">Finished products are prepared for customers and markets.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  
+    <!-- FARMER PARTNERSHIP CTA -->
+    <div class="wrap">
+      <section id="farmer-cta" class="section" aria-labelledby="farmer-cta-heading" style="margin-top:1.5rem;">
+        <div style="background:linear-gradient(90deg, rgba(21,71,52,0.03), rgba(207,163,59,0.02)); padding:1rem; border-radius:12px; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <h3 id="farmer-cta-heading" style="margin:0;color:var(--forest-green);">Grow With 5Bs Enterprise</h3>
+            <p style="margin:0;color:var(--muted);">Are you a farmer interested in working with 5Bs Enterprise? Learn how our farmer partnership process works and tell us about your farm.</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;">
+            <a class="btn btn--primary" href="farmer-collaboration.html" target="_self" rel="noopener">Become a Farmer Partner</a>
+            <a class="btn btn--outline" href="#about">Learn More</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- CONTACT SECTION (improved) -->
+    <div class="wrap">
+      <section id="contact" class="section" aria-labelledby="contact-heading">
+        <h3 id="contact-heading" style="margin:0;color:var(--forest-green);">Contact & Partnerships</h3>
+        <p style="margin:0;color:var(--muted);">Reach 5Bs Enterprise — business address, phone, WhatsApp, email and a quick form.</p>
+
+        <div class="contact-grid">
+          <div class="contact-card contact-info">
+            <h4 style="margin-top:0;color:var(--forest-green);">Get in touch</h4>
+            <p><strong>Address:</strong> Jebel Market, Juba, South Sudan</p>
+            <p><strong>Phone:</strong> <a href="tel:+21192283392" style="color:var(--forest-green)">+211 922 833 392</a></p>
+            <p><strong>WhatsApp:</strong> <a href="https://wa.me/211922283393" target="_blank" rel="noopener" style="color:var(--forest-green)">+211 922 283 393</a></p>
+            <p><strong>Email:</strong> <a href="mailto:5bsbusiness@gmail.com" style="color:var(--forest-green)">5bsbusiness@gmail.com</a></p>
+            <p><strong>Business hours:</strong> Mon–Sat 8:00 — 17:00</p>
+
+            <div style="margin-top:0.6rem;">
+              <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Jebel+Market+Juba+South+Sudan" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+
+            <div style="margin-top:0.8rem;">
+              <strong style="color:var(--forest-green);">Follow us</strong>
+              <div style="display:flex;gap:0.5rem;margin-top:0.4rem;">
+                <a href="#" aria-label="Instagram" style="color:var(--forest-green)">Instagram</a>
+                <a href="#" aria-label="Facebook" style="color:var(--forest-green)">Facebook</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card contact-form" aria-labelledby="contact-form-heading">
+            <h4 id="contact-form-heading" style="margin-top:0;color:var(--forest-green);">Send us a message</h4>
+            <form id="contactForm">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required>
+
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" placeholder="+211..." required>
+
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required>
+
+              <label for="subject">Subject</label>
+              <input id="subject" name="subject" type="text" placeholder="Subject" required>
+
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Write your message here" required></textarea>
+
+              <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Send Message</button>
+                <button class="btn btn--outline" type="button" onclick="fillContactSample()">Fill Sample</button>
+                <span id="contactStatus" style="color:var(--forest-green);font-weight:700;"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- small footer -->
+    <div class="wrap">
+      <footer id="site-footer" aria-label="Site footer">
+        <small style="display:block;margin-top:0.5rem;color:var(--muted)">© <span id="year"></span> 5Bs Enterprises — Building resilient agriculture</small>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Category tabs (filter)
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const items = Array.from(document.querySelectorAll('.card-item'));
+
+    function setActiveTab(activeBtn){
+      tabs.forEach(t => {
+        const isActive = t === activeBtn;
+        t.classList.toggle('active', isActive);
+        t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+    }
+
+    function filter(category){
+      if(category === 'all'){
+        items.forEach(i => i.style.display = '');
+      } else {
+        items.forEach(i => {
+          i.style.display = i.getAttribute('data-category') === category ? '' : 'none';
+        });
+      }
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const cat = tab.getAttribute('data-cat');
+        setActiveTab(tab);
+        filter(cat);
+        document.getElementById('product-list').focus();
+      });
+    });
+
+    // Keyboard navigation for tabs
+    const categoryTabsContainer = document.querySelector('.category-tabs');
+    if (categoryTabsContainer) {
+      categoryTabsContainer.addEventListener('keydown', (e) => {
+        const currentIndex = tabs.indexOf(document.activeElement);
+        if(e.key === 'ArrowRight') {
+          tabs[(currentIndex + 1) % tabs.length].focus();
+        } else if(e.key === 'ArrowLeft') {
+          tabs[(currentIndex - 1 + tabs.length) % tabs.length].focus();
+        }
+      });
+    }
+
+    // Smooth scroll + highlight nav + mobile toggle
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+    const navToggle = document.getElementById('navToggle');
+    const navLinksContainer = document.getElementById('navLinks');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').slice(1);
+        const el = document.getElementById(targetId);
+        if(el){
+          const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 68;
+          const rect = el.getBoundingClientRect();
+          const top = window.pageYOffset + rect.top - offset + 8;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+        if(window.innerWidth <= 620 && navLinksContainer.style.display === 'flex'){
+          navLinksContainer.style.display = 'none';
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    const sections = Array.from(['home','about','products','menu','gallery','testimonials','contact']).map(id => document.getElementById(id));
+    function onScroll() {
+      const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 68;
+      const scrollPos = window.scrollY + offset + 10;
+      sections.forEach(sec => {
+        if(!sec) return;
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        const link = navLinks.find(a => a.getAttribute('href') === '#' + sec.id);
+        if(link){
+          if(scrollPos >= top && scrollPos < bottom){
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        }
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    onScroll();
+
+    navToggle.addEventListener('click', () => {
+      if(navLinksContainer.style.display === 'flex') {
+        navLinksContainer.style.display = 'none';
+        navToggle.setAttribute('aria-expanded', 'false');
+      } else {
+        navLinksContainer.style.display = 'flex';
+        navLinksContainer.style.flexDirection = 'column';
+        navLinksContainer.style.gap = '8px';
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // CTA focus
+    const cta = document.getElementById('cta-view-products');
+    if(cta) cta.addEventListener('click', () => { setTimeout(()=> document.getElementById('products-heading').focus(), 450); });
+
+    function scrollToContact(){
+      const el = document.getElementById('contact');
+      if(el){
+        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) || 68;
+        const rect = el.getBoundingClientRect();
+        const top = window.pageYOffset + rect.top - offset + 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    }
+
+    // Contact form: client-side validation and mock send
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+
+    if(contactForm){
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactStatus.textContent = '';
+        const form = new FormData(contactForm);
+        // simple validation
+        if(!form.get('name') || !form.get('phone') || !form.get('email') || !form.get('message')) {
+          contactStatus.textContent = 'Please complete required fields.';
+          contactStatus.style.color = 'crimson';
+          return;
+        }
+        // Simulate submit (no backend). In production, hook to serverless endpoint.
+        contactStatus.style.color = 'var(--forest-green)';
+        contactStatus.textContent = 'Sending...';
+        setTimeout(() => {
+          contactStatus.textContent = 'Message sent. We will contact you soon.';
+          contactForm.reset();
+        }, 900);
+      });
+    }
+
+    function fillContactSample(){
+      document.getElementById('name').value = 'John Farmer';
+      document.getElementById('phone').value = '+21192283392';
+      document.getElementById('email').value = 'john@example.com';
+      document.getElementById('subject').value = 'Supply enquiry';
+      document.getElementById('message').value = 'I would like to supply maize to 5Bs. Please advise next steps.';
+    }
+
+  </script>
+</body>
+</html>
